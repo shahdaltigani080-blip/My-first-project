@@ -3,14 +3,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My First Website</title>
+  <title>Golden Spoon Restaurant</title>
   <style>
-    body { font-family: Arial, sans-serif; text-align: center; padding: 60px; background: #f4f0ff; }
-    h1 { color: #6b46c1; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Georgia, serif; color: #2d2a26; line-height: 1.6; }
+    header { background: #2d2a26; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 1.4rem; color: #e9b44c; }
+    nav a { color: #fff; text-decoration: none; margin-left: 20px; }
+    nav a:hover { color: #e9b44c; }
+    .hero { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), #7a4a21; color: #fff; text-align: center; padding: 120px 20px; }
+    .hero h2 { font-size: 2.6rem; margin-bottom: 12px; }
+    .hero p { font-size: 1.2rem; margin-bottom: 24px; }
+    .btn { display: inline-block; background: #e9b44c; color: #2d2a26; padding: 14px 28px; border-radius: 30px; text-decoration: none; font-weight: bold; }
+    section { padding: 60px 20px; max-width: 900px; margin: auto; }
+    section h2 { text-align: center; color: #7a4a21; margin-bottom: 24px; font-size: 2rem; }
+    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card { background: #faf5ec; border-radius: 12px; padding: 20px; }
+    .card h3 { margin-bottom: 6px; }
+    .price { color: #7a4a21; font-weight: bold; }
+    footer { background: #2d2a26; color: #fff; text-align: center; padding: 30px 20px; }
   </style>
 </head>
 <body>
-  <h1>Hello! This is my first website</h1>
-  <p>I built it myself and pushed it to GitHub.</p>
+
+  <header>
+    <h1>Golden Spoon</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h2>Fresh Food, Warm Welcome</h2>
+    <p>Home-style meals made with love, every day.</p>
+    <a class="btn" href="#menu">See Our Menu</a>
+  </div>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p style="text-align:center;">Golden Spoon is a family restaurant serving fresh, handmade dishes. We use quality ingredients and cook everything to order, so every bite tastes like home.</p>
+  </section>
+
+  <section id="menu" style="background:#fff;">
+    <h2>Our Menu</h2>
+    <div class="menu">
+      <div class="card">
+        <h3>Grilled Chicken</h3>
+        <p>Served with rice and fresh salad.</p>
+        <p class="price">$12</p>
+      </div>
+      <div class="card">
+        <h3>Beef Burger</h3>
+        <p>Juicy beef, cheese, and crispy fries.</p>
+        <p class="price">$10</p>
+      </div>
+      <div class="card">
+        <h3>Creamy Pasta</h3>
+        <p>Pasta with a rich garlic cream sauce.</p>
+        <p class="price">$9</p>
+      </div>
+      <div class="card">
+        <h3>Chocolate Cake</h3>
+        <p>Soft, warm, and full of chocolate.</p>
+        <p class="price">$5</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="text-align:center;">
+    <h2>Contact Us</h2>
+    <p style="margin-bottom:20px;">Open daily 10:00 AM - 11:00 PM</p>
+    <a class="btn" href="https://wa.me/15551234567">Order on WhatsApp</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Golden Spoon Restaurant. All rights reserved.</p>
+  </footer>
+
 </body>
 </html>
