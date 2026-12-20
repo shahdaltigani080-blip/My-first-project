@@ -3,84 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Golden Spoon Restaurant</title>
+  <title>Bun & Brew | Burgers & Coffee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Georgia, serif; color: #2d2a26; line-height: 1.6; }
-    header { background: #2d2a26; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-    header h1 { font-size: 1.4rem; color: #e9b44c; }
-    nav a { color: #fff; text-decoration: none; margin-left: 20px; }
-    nav a:hover { color: #e9b44c; }
-    .hero { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), #7a4a21; color: #fff; text-align: center; padding: 120px 20px; }
-    .hero h2 { font-size: 2.6rem; margin-bottom: 12px; }
-    .hero p { font-size: 1.2rem; margin-bottom: 24px; }
-    .btn { display: inline-block; background: #e9b44c; color: #2d2a26; padding: 14px 28px; border-radius: 30px; text-decoration: none; font-weight: bold; }
-    section { padding: 60px 20px; max-width: 900px; margin: auto; }
-    section h2 { text-align: center; color: #7a4a21; margin-bottom: 24px; font-size: 2rem; }
-    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .card { background: #faf5ec; border-radius: 12px; padding: 20px; }
-    .card h3 { margin-bottom: 6px; }
-    .price { color: #7a4a21; font-weight: bold; }
-    footer { background: #2d2a26; color: #fff; text-align: center; padding: 30px 20px; }
+    :root { --dark:#1c1917; --red:#d62828; --yellow:#fcbf49; --cream:#fff7e8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Poppins',sans-serif; color:var(--dark); background:var(--cream); line-height:1.6; }
+    h1,h2,h3 { font-family:'Bebas Neue',sans-serif; letter-spacing:1px; font-weight:400; }
+
+    header { position:sticky; top:0; z-index:10; background:var(--dark); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    .logo { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; color:var(--yellow); }
+    nav a { color:#fff; text-decoration:none; margin-left:18px; font-size:.95rem; }
+    nav a:hover { color:var(--yellow); }
+
+    .hero { background:linear-gradient(135deg,#d62828,#f77f00 60%,#fcbf49); color:#fff; text-align:center; padding:110px 20px; }
+    /* To use a real photo, replace the line above with:
+       background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)), url('images/hero.jpg') center/cover; */
+    .hero h2 { font-size:clamp(3rem,10vw,6rem); line-height:1; margin-bottom:14px; text-shadow:2px 3px 0 rgba(0,0,0,.25); }
+    .hero p { font-size:1.15rem; margin-bottom:28px; }
+    .btn { display:inline-block; background:var(--dark); color:#fff; padding:14px 30px; border-radius:40px; text-decoration:none; font-weight:600; transition:.25s; }
+    .btn:hover { background:var(--yellow); color:var(--dark); transform:translateY(-3px); }
+
+    section { padding:70px 20px; max-width:1000px; margin:auto; }
+    section h2 { text-align:center; font-size:2.8rem; color:var(--red); margin-bottom:8px; }
+    .sub { text-align:center; margin-bottom:36px; color:#6b6560; }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; }
+    .card { background:#fff; border-radius:16px; padding:24px; box-shadow:0 6px 20px rgba(0,0,0,.08); transition:.3s; }
+    .card:hover { transform:translateY(-6px); }
+    .card .emoji { font-size:3rem; }
+    .card h3 { font-size:1.6rem; margin:6px 0; }
+    .card p { font-size:.92rem; color:#6b6560; }
+    .price { color:var(--red); font-weight:600; margin-top:10px; }
+    .tag { display:inline-block; background:var(--yellow); font-size:.75rem; font-weight:600; padding:2px 10px; border-radius:20px; }
+
+    .band { background:var(--dark); color:#fff; max-width:none; }
+    .band .inner { max-width:900px; margin:auto; text-align:center; }
+    .band h2 { color:var(--yellow); }
+
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; }
+    .tile { aspect-ratio:1; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:3.5rem; background:linear-gradient(135deg,var(--yellow),#f77f00); }
+    .tile:nth-child(even) { background:linear-gradient(135deg,#d62828,#f77f00); }
+    /* Real photo: <div class="tile" style="background:url('images/photo1.jpg') center/cover"></div> */
+
+    .review { background:#fff; border-left:5px solid var(--yellow); border-radius:12px; padding:22px; box-shadow:0 6px 20px rgba(0,0,0,.06); }
+    .stars { color:var(--yellow); letter-spacing:2px; }
+    .review strong { display:block; margin-top:10px; }
+
+    .hours { max-width:420px; margin:0 auto 26px; }
+    .hours div { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #ffffff33; }
+    .center { text-align:center; }
+    .btn.wa { background:#25d366; margin:6px; }
+    .btn.map { background:var(--red); margin:6px; }
+
+    footer { background:#0f0d0c; color:#bbb; text-align:center; padding:26px 20px; font-size:.9rem; }
+
+    .fade { opacity:0; transform:translateY(30px); transition:.7s; }
+    .fade.show { opacity:1; transform:none; }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Golden Spoon</h1>
+    <div class="logo">Bun & Brew</div>
     <nav>
-      <a href="#about">About</a>
       <a href="#menu">Menu</a>
-      <a href="#contact">Contact</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Visit Us</a>
     </nav>
   </header>
 
   <div class="hero">
-    <h2>Fresh Food, Warm Welcome</h2>
-    <p>Home-style meals made with love, every day.</p>
-    <a class="btn" href="#menu">See Our Menu</a>
+    <h2>Smash Burgers.<br>Fresh Coffee.</h2>
+    <p>Juicy burgers, crispy fries and barista-made drinks, all in one cozy spot.</p>
+    <a class="btn" href="#menu">See the Menu</a>
   </div>
 
-  <section id="about">
-    <h2>About Us</h2>
-    <p style="text-align:center;">Golden Spoon is a family restaurant serving fresh, handmade dishes. We use quality ingredients and cook everything to order, so every bite tastes like home.</p>
-  </section>
-
-  <section id="menu" style="background:#fff;">
+  <section id="menu" class="fade">
     <h2>Our Menu</h2>
-    <div class="menu">
-      <div class="card">
-        <h3>Grilled Chicken</h3>
-        <p>Served with rice and fresh salad.</p>
-        <p class="price">$12</p>
-      </div>
-      <div class="card">
-        <h3>Beef Burger</h3>
-        <p>Juicy beef, cheese, and crispy fries.</p>
-        <p class="price">$10</p>
-      </div>
-      <div class="card">
-        <h3>Creamy Pasta</h3>
-        <p>Pasta with a rich garlic cream sauce.</p>
-        <p class="price">$9</p>
-      </div>
-      <div class="card">
-        <h3>Chocolate Cake</h3>
-        <p>Soft, warm, and full of chocolate.</p>
-        <p class="price">$5</p>
-      </div>
+    <p class="sub">Made fresh to order, every single time.</p>
+    <div class="grid">
+      <div class="card"><div class="emoji">🍔</div><span class="tag">Best Seller</span><h3>Classic Smash</h3><p>Double smashed beef, cheddar, pickles, house sauce.</p><div class="price">$9.50</div></div>
+      <div class="card"><div class="emoji">🌶️</div><h3>Spicy Inferno</h3><p>Beef patty, jalapenos, pepper jack, hot mayo.</p><div class="price">$10.50</div></div>
+      <div class="card"><div class="emoji">🍗</div><h3>Crispy Chicken</h3><p>Buttermilk fried chicken, slaw, honey mustard.</p><div class="price">$9.00</div></div>
+      <div class="card"><div class="emoji">🍟</div><h3>Loaded Fries</h3><p>Crispy fries, cheese sauce, crispy onions.</p><div class="price">$5.50</div></div>
+      <div class="card"><div class="emoji">☕</div><h3>Caramel Latte</h3><p>Rich espresso, steamed milk, caramel drizzle.</p><div class="price">$4.50</div></div>
+      <div class="card"><div class="emoji">🥤</div><h3>Vanilla Shake</h3><p>Thick, creamy, topped with whipped cream.</p><div class="price">$5.00</div></div>
     </div>
   </section>
 
-  <section id="contact" style="text-align:center;">
-    <h2>Contact Us</h2>
-    <p style="margin-bottom:20px;">Open daily 10:00 AM - 11:00 PM</p>
-    <a class="btn" href="https://wa.me/15551234567">Order on WhatsApp</a>
+  <section class="band">
+    <div class="inner fade">
+      <h2>Our Story</h2>
+      <p>Bun & Brew started with one simple idea: great burgers deserve great coffee. We grind our beef daily, bake our buns fresh, and roast our beans in small batches. Come hungry, leave happy.</p>
+    </div>
   </section>
 
-  <footer>
-    <p>&copy; 2026 Golden Spoon Restaurant. All rights reserved.</p>
-  </footer>
+  <section id="gallery" class="fade">
+    <h2>Gallery</h2>
+    <p class="sub">A little taste of what's waiting for you.</p>
+    <div class="gallery">
+      <div class="tile">🍔</div><div class="tile">☕</div><div class="tile">🍟</div>
+      <div class="tile">🥤</div><div class="tile">🍗</div><div class="tile">🍰</div>
+    </div>
+  </section>
+
+  <section id="reviews" class="fade">
+    <h2>What Guests Say</h2>
+    <p class="sub">Sample reviews. Replace with real ones later.</p>
+    <div class="grid">
+      <div class="review"><div class="stars">★★★★★</div><p>Best burger in town, and the latte is perfect with it!</p><strong>Sarah M.</strong></div>
+      <div class="review"><div class="stars">★★★★★</div><p>Cozy place, friendly staff, and the fries are addictive.</p><strong>Omar K.</strong></div>
+      <div class="review"><div class="stars">★★★★★</div><p>Fast service and everything tastes super fresh.</p><strong>Lina A.</strong></div>
+    </div>
+  </section>
+
+  <section id="contact" class="band">
+    <div class="inner fade">
+      <h2>Visit Us</h2>
+      <div class="hours">
+        <div><span>Mon - Thu</span><span>10:00 AM - 11:00 PM</span></div>
+        <div><span>Fri - Sat</span><span>10:00 AM - 1:00 AM</span></div>
+        <div><span>Sunday</span><span>12:00 PM - 10:00 PM</span></div>
+      </div>
+      <p style="margin-bottom:20px;">123 Main Street, Your City</p>
+      <a class="btn wa" href="https://wa.me/15551234567">Order on WhatsApp</a>
+      <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=burger+cafe">Open in Maps</a>
+    </div>
+  </section>
+
+  <footer>&copy; 2026 Bun & Brew. All rights reserved.</footer>
+
+  <script>
+    const items = document.querySelectorAll('.fade');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.15 });
+    items.forEach(el => obs.observe(el));
+  </script>
 
 </body>
 </html>
